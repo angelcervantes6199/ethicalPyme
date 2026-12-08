@@ -20,6 +20,7 @@ SCRIPTS = Path(__file__).resolve().parent
 RAIZ = SCRIPTS.parent
 SALIDA = RAIZ / "sitio"
 NOMBRE = "EthicalPyme"
+FORO_URL = "https://foro.ethicalpyme.org"
 
 # ---------------------------------------------------------------------------
 # Capítulos de la biblioteca
@@ -333,7 +334,7 @@ def pagina_inicio():
 <p>Una pequeña fábrica incorpora trabajos de soldadura. Consulta el capítulo de estándares operativos, revisa la vista previa del permiso de corte y soldadura, lo descarga en Word y le agrega su logotipo y sus contactos de emergencia.</p>
 <p>Después hace la autoevaluación de seguridad industrial para ver qué más le falta y usa el diagnóstico con IA para armar su plan de 90 días.</p>
 <div class="actions"><a class="btn" href="biblioteca/estandares-operativos-ehs.html">Ver el capítulo</a><a class="btn secondary" href="formatos.html">Ver los formatos</a></div></div>
-<div class="card"><span class="eyebrow">Próximamente</span><h3>Foro de la comunidad</h3><p>Un espacio para que pymes compartan cómo organizan inspecciones, capacitaciones y su primer código de conducta, con moderadores del equipo.</p><div class="actions"><a class="btn secondary" href="foro.html">Conocer el foro</a></div></div>
+<div class="card"><span class="eyebrow">Comunidad</span><h3>Foro de la comunidad</h3><p>Un espacio para que pymes compartan cómo organizan inspecciones, capacitaciones y su primer código de conducta, con moderadores del equipo.</p><div class="actions"><a class="btn secondary" href="foro.html">Conocer el foro</a></div></div>
 </div>
 </section>
 </div>"""
@@ -456,18 +457,21 @@ def pagina_autoevaluacion():
 
 def pagina_foro():
     cats = [
-        ("Seguridad industrial", "¿Cómo organizan las inspecciones de maquinaria?"),
-        ("Ética y responsabilidad social", "¿Qué incluir en el primer código de conducta?"),
-        ("Capacitación", "¿Cómo documentan la inducción de personal nuevo?"),
-        ("Auditorías de clientes", "¿Qué les pidieron en su primera auditoría SMETA?"),
-        ("Medio ambiente", "¿Con qué gestor de residuos peligrosos trabajan?"),
+        ("Seguridad industrial", "seguridad-industrial/4", "¿Cómo organizan las inspecciones de maquinaria?"),
+        ("Ética y responsabilidad social", "etica-y-responsabilidad-social/5", "¿Qué incluir en el primer código de conducta?"),
+        ("Capacitación", "capacitacion/6", "¿Cómo documentan la inducción de personal nuevo?"),
+        ("Auditorías de clientes", "auditorias-de-clientes/7", "¿Qué les pidieron en su primera auditoría SMETA?"),
+        ("Medio ambiente", "medio-ambiente/8", "¿Con qué gestor de residuos peligrosos trabajan?"),
     ]
-    tarjetas = "".join(f'<article class="card"><h3>{escape(n)}</h3><p class="muted">Tema de ejemplo: «{escape(t)}»</p></article>' for n, t in cats)
+    tarjetas = "".join(
+        f'<article class="card"><h3><a href="{FORO_URL}/c/{c}">{escape(n)}</a></h3><p class="muted">Tema de ejemplo: «{escape(t)}»</p></article>'
+        for n, c, t in cats)
     cuerpo = f"""<div class="wrap">
 <section>
-<div class="section-head"><span class="eyebrow">Foro · Próximamente</span><h1>Aprende de otras pymes</h1>
-<p class="muted">El foro de EthicalPyme está en preparación. La lectura será pública y para publicar se pedirá verificar el correo.</p></div>
-<h2>Categorías previstas</h2>
+<div class="section-head"><span class="eyebrow">Foro</span><h1>Aprende de otras pymes</h1>
+<p class="muted">El foro de EthicalPyme es de lectura pública. Para publicar necesitas registrarte y verificar tu correo.</p>
+<div class="actions"><a class="btn" href="{FORO_URL}">Entrar al foro</a><a class="btn secondary" href="{FORO_URL}/guidelines">Leer las reglas</a></div></div>
+<h2>Categorías</h2>
 <div class="grid">{tarjetas}</div>
 </section>
 <section>
@@ -479,7 +483,7 @@ def pagina_foro():
 <li>Los moderadores pueden mover o cerrar temas y retirar datos identificables.</li>
 <li>Las respuestas del foro no sustituyen la asesoría legal ni la consulta de fuentes oficiales.</li>
 </ul></div>
-<div class="callout" style="align-self:start"><h3>Mientras tanto</h3><p>Consulta la <a href="biblioteca/fuentes-de-informacion.html">lista de comunidades y foros</a> sobre EHS y responsabilidad social que ya existen.</p></div>
+<div class="callout" style="align-self:start"><h3>Otras comunidades</h3><p>Consulta la <a href="biblioteca/fuentes-de-informacion.html">lista de comunidades y foros</a> sobre EHS y responsabilidad social que ya existen.</p></div>
 </div>
 </section>
 </div>"""
