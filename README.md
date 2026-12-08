@@ -15,6 +15,6 @@ pip install markdown python-docx openpyxl
 python scripts/build.py
 ```
 
-Abre `sitio/index.html` para revisarlo. Para publicarlo en Cloudflare Pages usa `python scripts/build.py` como comando de compilación y `sitio` como carpeta de salida.
+Abre `sitio/index.html` para revisarlo.
 
 Más detalles en [Plan del sitio web.md](Plan%20del%20sitio%20web.md).
