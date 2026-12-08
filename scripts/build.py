@@ -457,20 +457,27 @@ def pagina_autoevaluacion():
 
 def pagina_foro():
     cats = [
-        ("Seguridad industrial", "seguridad-industrial/4", "¿Cómo organizan las inspecciones de maquinaria?"),
-        ("Ética y responsabilidad social", "etica-y-responsabilidad-social/5", "¿Qué incluir en el primer código de conducta?"),
-        ("Capacitación", "capacitacion/6", "¿Cómo documentan la inducción de personal nuevo?"),
-        ("Auditorías de clientes", "auditorias-de-clientes/7", "¿Qué les pidieron en su primera auditoría SMETA?"),
-        ("Medio ambiente", "medio-ambiente/8", "¿Con qué gestor de residuos peligrosos trabajan?"),
+        ("Seguridad industrial", "seguridad-industrial", 4, "¿Cómo organizan las inspecciones de maquinaria?"),
+        ("Ética y responsabilidad social", "etica-y-responsabilidad-social", 5, "¿Qué incluir en el primer código de conducta?"),
+        ("Capacitación", "capacitacion", 6, "¿Cómo documentan la inducción de personal nuevo?"),
+        ("Auditorías de clientes", "auditorias-de-clientes", 7, "¿Qué les pidieron en su primera auditoría SMETA?"),
+        ("Medio ambiente", "medio-ambiente", 8, "¿Con qué gestor de residuos peligrosos trabajan?"),
     ]
     tarjetas = "".join(
-        f'<article class="card"><h3><a href="{FORO_URL}/c/{c}">{escape(n)}</a></h3><p class="muted">Tema de ejemplo: «{escape(t)}»</p></article>'
-        for n, c, t in cats)
+        f'<article class="card"><h3><a href="{FORO_URL}/c/{slug}/{cid}">{escape(n)}</a></h3>'
+        f'<p class="muted">Tema de ejemplo: «{escape(t)}»</p>'
+        f'<span class="tag count" data-foro-cat="{cid}"></span></article>'
+        for n, slug, cid, t in cats)
     cuerpo = f"""<div class="wrap">
 <section>
 <div class="section-head"><span class="eyebrow">Foro</span><h1>Aprende de otras pymes</h1>
 <p class="muted">El foro de EthicalPyme es de lectura pública. Para publicar necesitas registrarte y verificar tu correo.</p>
 <div class="actions"><a class="btn" href="{FORO_URL}">Entrar al foro</a><a class="btn secondary" href="{FORO_URL}/guidelines">Leer las reglas</a></div></div>
+<h2>Temas recientes</h2>
+<div id="foro-temas" data-foro="{FORO_URL}" aria-live="polite"><p class="muted">Cargando los temas del foro…</p></div>
+<div class="actions"><a class="btn secondary" href="{FORO_URL}/latest">Ver todos los temas</a></div>
+</section>
+<section>
 <h2>Categorías</h2>
 <div class="grid">{tarjetas}</div>
 </section>
@@ -487,7 +494,7 @@ def pagina_foro():
 </div>
 </section>
 </div>"""
-    escribir("foro.html", pagina("foro.html", "Foro", cuerpo, "Foro de pymes sobre ética, responsabilidad social y seguridad industrial."))
+    escribir("foro.html", pagina("foro.html", "Foro", cuerpo, "Foro de pymes sobre ética, responsabilidad social y seguridad industrial.", ("foro.js",)))
 
 
 def pagina_privacidad():
