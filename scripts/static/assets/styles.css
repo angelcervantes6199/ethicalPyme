@@ -169,3 +169,10 @@ footer.site-footer li{margin:.3rem 0}
 }
 .card .eyebrow{align-self:flex-start}
 #quiz-result{scroll-margin-top:90px}
+/* Foro: temas recientes */
+#foro-temas{margin-bottom:1rem}
+.topic-list{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.topic{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:.8rem 1.1rem;box-shadow:var(--shadow)}
+.topic h3{margin:0 0 .3rem;font-size:1.05rem}
+.topic-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;margin:0;font-size:.88rem}
+.card .count{align-self:flex-start}
