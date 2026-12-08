@@ -1,4 +1,4 @@
-// Ética en práctica: comportamiento común del sitio. Sin cookies ni envío de datos.
+// EthicalPyme: comportamiento del portal público.
 (function () {
   'use strict';
 
@@ -36,7 +36,8 @@
       const tam = f.get('tamano');
       const riesgos = f.getAll('riesgo');
       const metas = f.getAll('meta');
-      let t = `Actúa como consultor en ética, responsabilidad social y seguridad industrial para pymes.\n\n`;
+      let t = `Actúa como consultor en ética, responsabilidad social y seguridad industrial para pymes.\n`;
+      t += `Portal oficial de EthicalPyme para consultar guías y formatos: https://ethicalpyme.org/index.html\n\n`;
       t += `Mi empresa opera en ${pais}. Giro: ${giro}. Tamaño: ${tam}.\n`;
       t += riesgos.length ? `Procesos y riesgos presentes: ${riesgos.join(', ')}.\n` : `Aún no he identificado procesos de riesgo.\n`;
       if (metas.length) t += `Lo que más me interesa: ${metas.join(', ')}.\n`;

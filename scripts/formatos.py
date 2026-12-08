@@ -16,6 +16,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
 VERDE = "133E34"
+MARCO_STPS = "https://asinom.stps.gob.mx/centro/CentroMarcoNormativo.aspx"
 
 ENCABEZADO = ["Empresa", "Centro de trabajo", "Área", "Elaboró", "Fecha", "Folio"]
 CONTACTOS = [
@@ -46,6 +47,7 @@ FORMATOS = [
                 "Plan de rescate definido y comunicado",
             ]),
             ("texto", "Si alguna verificación es «No», el trabajo no debe iniciar hasta corregirla."),
+            ("campos", "Trazabilidad de la inspección y del rescate", ["Folio del análisis de riesgos", "Identificación del equipo y registro de inspección", "Sistema de protección y referencia del anclaje", "Responsable y medio de comunicación para rescate", "Condiciones que obligan a suspender el trabajo"]),
             ("firmas", "Autorizaciones", ["Solicita", "Autoriza", "Responsable de seguridad"]),
             ("campos", "Cierre del permiso", ["Hora de término real", "Área limpia y sin riesgos (sí / no)", "Observaciones"]),
         ],
@@ -65,10 +67,11 @@ FORMATOS = [
                 "Vigilante contra incendio asignado",
                 "Ventilación o extracción adecuada para humos",
                 "Cables, mangueras, reguladores y arrestaflamas inspeccionados",
-                "Equipo de protección: careta, guantes, mandil y protección respiratoria",
+                "Equipo de protección definido por el análisis de riesgos y verificado antes del inicio",
                 "Recipientes o tuberías libres de residuos inflamables",
             ]),
             ("campos", "Vigilancia contra incendio", ["Nombre del vigilante", "Tiempo de vigilancia después de terminar (min)", "Hora de última revisión del área"]),
+            ("campos", "Suspensión y cierre", ["Folio del análisis de riesgos", "Permisos relacionados", "Hora y motivo de suspensión, si aplica", "Resultado de la inspección final", "Nombre de quien recibe el área"]),
             ("firmas", "Autorizaciones", ["Solicita", "Autoriza", "Responsable de seguridad"]),
         ],
     },
@@ -105,7 +108,7 @@ FORMATOS = [
         "hoja": "Inventario",
         "columnas": [("No.", 6), ("Producto (nombre comercial)", 28), ("Fabricante o proveedor", 22), ("Uso", 20), ("Área", 14), ("Cantidad máxima", 12), ("Unidad", 9), ("Peligros (pictogramas)", 22), ("Hoja de datos de seguridad", 14), ("Enlace o ubicación de la hoja", 30), ("Equipo de protección", 22), ("Responsable", 18)],
         "filas": [[str(n), "", "", "", "", "", "", "", "", "", "", ""] for n in range(1, 16)],
-        "ejemplo": ["1", "Desengrasante industrial (ejemplo)", "Proveedor S.A.", "Limpieza de piezas", "Mantenimiento", "20", "L", "Inflamable, irritante", "Sí", "Carpeta EHS / enlace del fabricante", "Guantes de nitrilo, lentes", "Jefe de mantenimiento"],
+        "ejemplo": ["1", "Producto ficticio (ejemplo)", "Proveedor", "Limpieza de piezas", "Mantenimiento", "20", "L", "Consultar HDS", "Solicitada", "Carpeta EHS / enlace del fabricante", "Definir según HDS y evaluación", "Jefe de mantenimiento"],
         "validaciones": {"Hoja de datos de seguridad": ["Sí", "No", "Solicitada"], "Unidad": ["L", "mL", "kg", "g", "pza"]},
     },
     {
@@ -152,7 +155,8 @@ FORMATOS = [
         "columnas": [("Indicador", 32), ("Unidad", 10), ("Responsable", 16), ("Fuente del dato", 22)] + [(m, 9) for m in ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]] + [("Total", 11)],
         "filas": [[i, u, "", f] + [""] * 12 + ["=SUM"] for i, u, f in [
             ("Energía eléctrica", "kWh", "Recibo de CFE"),
-            ("Gas o combustibles", "L", "Facturas"),
+            ("Combustible líquido (por tipo)", "L", "Facturas"),
+            ("Gas natural", "m³", "Facturas"),
             ("Agua", "m³", "Recibo de agua"),
             ("Residuos peligrosos", "kg", "Manifiestos"),
             ("Residuos no peligrosos", "kg", "Bitácora"),
@@ -162,6 +166,8 @@ FORMATOS = [
             ("Días perdidos por accidente", "días", "Incapacidades IMSS"),
             ("Casi accidentes reportados", "núm.", "Registro de incidentes"),
             ("Horas de capacitación", "h", "Listas de asistencia"),
+            ("Inspecciones programadas", "núm.", "Programa de inspecciones"),
+            ("Inspecciones realizadas", "núm.", "Registros de inspección"),
             ("Denuncias recibidas", "núm.", "Canal de denuncia"),
             ("Denuncias cerradas", "núm.", "Canal de denuncia"),
         ]],
@@ -192,6 +198,101 @@ FORMATOS = [
         ],
     },
 ]
+
+# El catálogo comparte datos entre el archivo descargable y su vista previa.
+FORMATOS += [
+    {
+        "id": "permiso-electrico", "tipo": "word",
+        "titulo": "Permiso de mantenimiento eléctrico",
+        "resumen": "Documenta la autorización, el equipo intervenido y la entrega del área a operación.",
+        "capitulo": "estandares-operativos-ehs",
+        "referencia": "NOM-029-STPS-2011",
+        "bloques": [
+            ("texto", "Úsalo con el plan y el procedimiento específico de la instalación. El alcance de esta plantilla es mantenimiento con la instalación desenergizada."),
+            ("campos", "Alcance y vigencia", ["Equipo, circuito y ubicación", "Tensión nominal", "Folio del plan y diagrama aplicable", "Actividad y personal autorizado", "Fecha y hora de inicio y vencimiento"]),
+            ("lista", "Verificaciones documentales previas", ["Personal autorizado y área delimitada", "Aislamiento y verificación de ausencia de tensión registrados por personal autorizado", "Equipo de protección y herramientas validados según la evaluación", "Plan de emergencia comunicado"]),
+            ("campos", "Aislamiento y entrega", ["Folio del registro de aislamiento", "Responsable de verificar la condición segura", "Hora de entrega a operación", "Observaciones y trabajos pendientes"]),
+            ("firmas", "Autorización y cierre", ["Responsable de mantenimiento", "Ejecutor autorizado", "Recibe el área"]),
+        ],
+    },
+    {
+        "id": "permiso-espacio-confinado", "tipo": "word",
+        "titulo": "Autorización de ingreso a espacio confinado",
+        "resumen": "Registra la clasificación del espacio, la vigilancia, los accesos y las mediciones atmosféricas.",
+        "capitulo": "estandares-operativos-ehs",
+        "referencia": "NOM-033-STPS-2015",
+        "bloques": [
+            ("texto", "El responsable debe aprobar el análisis de riesgos, los criterios de ingreso y el plan de rescate del espacio antes de autorizar el trabajo."),
+            ("campos", "Identificación y vigencia", ["Espacio y ubicación", "Clasificación y folio del análisis de riesgos", "Trabajo autorizado", "Inicio y vencimiento", "Vigía y medio de comunicación", "Folio del plan de rescate y responsable"]),
+            ("lista", "Controles previos al ingreso", ["Aislamiento, delimitación y controles revisados", "Mediciones y criterios de aceptación validados por el responsable", "Vigilancia, comunicación y recursos de rescate confirmados"]),
+            ("tabla", "Registro de mediciones", ["Hora y punto", "Analito y unidad", "Lectura y criterio", "Instrumento", "Responsable"], [[""] * 5 for _ in range(4)]),
+            ("tabla", "Registro de accesos", ["Persona", "Entrada", "Salida", "Permanencia"], [[""] * 4 for _ in range(4)]),
+            ("campos", "Cierre", ["Hora de cierre o suspensión y motivo", "Personal contabilizado", "Observaciones para revalidación"]),
+            ("firmas", "Autorización y cierre", ["Responsable de los trabajos", "Vigía", "Autoriza"]),
+        ],
+    },
+    {
+        "id": "registro-aislamiento", "tipo": "excel",
+        "titulo": "Registro de aislamiento de energías",
+        "resumen": "Relaciona cada fuente de energía y punto de aislamiento con el responsable y el permiso.",
+        "capitulo": "estandares-operativos-ehs",
+        "referencia": "NOM-004-STPS-1999 y NOM-029-STPS-2011, según la actividad",
+        "hoja": "Aislamiento",
+        "columnas": [("Folio de permiso", 18), ("Equipo y ubicación", 25), ("Tipo de energía", 19), ("Punto de aislamiento", 25), ("Identificación del bloqueo", 22), ("Resultado de verificación", 26), ("Responsable", 20), ("Fecha y hora de aplicación", 23), ("Fecha y hora de liberación", 23), ("Entrega a operación", 23)],
+        "filas": [[""] * 10 for _ in range(15)],
+        "nota": "Registra un punto por fila conforme al procedimiento del centro de trabajo. El registro documenta los controles aplicados por personal autorizado.",
+    },
+    {
+        "id": "investigacion-incidente", "tipo": "word",
+        "titulo": "Investigación de incidentes y causa raíz",
+        "resumen": "Ordena la evidencia, la cronología y las acciones después de un incidente o casi accidente.",
+        "capitulo": "estandares-operativos-ehs",
+        "referencia": "NOM-019-STPS-2011 y NOM-030-STPS-2009",
+        "bloques": [
+            ("texto", "Conserva el registro con acceso restringido. Verifica por separado los avisos oficiales que correspondan."),
+            ("campos", "Datos iniciales", ["Fecha y hora", "Centro de trabajo y área", "Tipo de incidente", "Actividad", "Consecuencias observadas", "Medidas inmediatas"]),
+            ("tabla", "Cronología y evidencias", ["Fecha y hora", "Hecho observado", "Referencia de evidencia"], [[""] * 3 for _ in range(4)]),
+            ("campos", "Análisis", ["Factores contribuyentes", "Barreras ausentes o que fallaron", "Causa raíz sustentada", "Información pendiente de verificar"]),
+            ("tabla", "Acciones y seguimiento", ["Acción", "Responsable", "Fecha límite", "Evidencia esperada", "Folio de mejora"], [[""] * 5 for _ in range(4)]),
+            ("firmas", "Revisión", ["Equipo investigador", "Responsable de seguimiento"]),
+        ],
+    },
+    {
+        "id": "acciones-mejora", "tipo": "excel",
+        "titulo": "Registro de acciones correctivas y de mejora",
+        "resumen": "Vincula los hallazgos con responsables, plazos, evidencias y verificación de eficacia.",
+        "capitulo": "estandares-operativos-ehs",
+        "referencia": "NOM-030-STPS-2009",
+        "hoja": "Acciones",
+        "columnas": [("Folio", 12), ("Origen o folio asociado", 25), ("Área", 16), ("Hallazgo", 30), ("Causa", 26), ("Acción", 32), ("Prioridad", 14), ("Responsable", 20), ("Fecha compromiso", 18), ("Estado", 18), ("Fecha de cierre", 16), ("Evidencia", 24), ("Fecha de verificación", 19), ("Eficacia", 17), ("Verificó", 18)],
+        "filas": [[""] * 15 for _ in range(20)],
+        "validaciones": {"Estado": ["Abierta", "En curso", "Implementada", "Cerrada", "Reabierta"], "Prioridad": ["Alta", "Media", "Baja"], "Eficacia": ["Pendiente", "Eficaz", "No eficaz"]},
+        "nota": "Registra una acción por fila. Cierra el folio una vez documentadas la ejecución y la verificación de eficacia.",
+    },
+]
+
+REFERENCIAS = {
+    "permiso-alturas": "NOM-009-STPS-2011",
+    "permiso-soldadura": "NOM-027-STPS-2008",
+    "inspeccion-seguridad": "NOM-019-STPS-2011 y NOM-030-STPS-2009",
+    "inventario-quimicos": "NOM-018-STPS-2015",
+}
+for formato in FORMATOS:
+    if formato["id"] in REFERENCIAS:
+        formato["referencia"] = REFERENCIAS[formato["id"]]
+    if formato["id"] == "inspeccion-seguridad":
+        formato["columnas"] += [("Prioridad", 14), ("Folio de acción", 17), ("Evidencia de cierre", 25), ("Fecha de cierre", 18)]
+        formato["validaciones"]["Prioridad"] = ["Alta", "Media", "Baja"]
+    if formato["id"] == "inventario-quimicos":
+        formato["columnas"] += [("Fecha o revisión de la HDS", 21), ("Fecha de verificación", 20), ("Ubicación de almacenamiento", 26)]
+        formato["nota"] = "Sustituye la fila de ejemplo. Verifica que la HDS corresponda al producto y a su fabricante o proveedor."
+    if formato["id"] == "evidencias-clientes":
+        formato["columnas"] += [("Requisito del cliente", 26), ("Fecha de revisión", 18), ("Folio de acción", 16)]
+    if formato["id"] == "indicadores-esg":
+        formato["columnas"] += [("Meta anual", 13), ("Acción o folio asociado", 24)]
+        formato["nota"] = "Registra el mismo alcance y unidad cada mes. Deja en blanco los meses sin dato y captura cero cuando esté confirmado. Revisa cuántos meses tienen dato antes de comparar el total con la meta."
+        formato["columnas"].append(("Meses con dato", 16))
+        formato["filas"] = [fila + ["", "", "=COUNT_MONTHS"] for fila in formato["filas"]]
 
 
 # ---------- Word ----------
@@ -264,6 +365,9 @@ def generar_word(f, ruta):
     r.font.size = Pt(18)
     r.font.color.rgb = RGBColor.from_string(VERDE)
 
+    if f.get("referencia"):
+        doc.add_paragraph(f"Referencia de consulta: {f['referencia']} ({MARCO_STPS})")
+
     for b in f["bloques"]:
         tipo = b[0]
         if tipo == "campos":
@@ -287,7 +391,7 @@ def generar_word(f, ruta):
     _tabla(doc, ["Rol", "Nombre", "Teléfono o extensión"], [[x, "", ""] for x in CONTACTOS], [6, 6.4, 5])
 
     pie = doc.sections[0].footer.paragraphs[0]
-    pie.text = "Formato de Ética en práctica. Adáptalo a tu operación y a la normativa vigente que te aplique."
+    pie.text = "Formato de EthicalPyme. Adáptalo a tu operación y a la normativa vigente que te aplique."
     pie.runs[0].font.size = Pt(8)
     doc.save(ruta)
 
@@ -309,6 +413,8 @@ def generar_excel(f, ruta):
     for i, campo in enumerate(ENCABEZADO):
         fila, col = 2 + i % 3, 3 + (i // 3) * 3
         ws.cell(fila, col, f"{campo}:").font = Font(bold=True)
+    if f.get("nota"):
+        ws["A5"] = f["nota"]
     fila_enc = 6
     for i, (nombre, ancho) in enumerate(f["columnas"], start=1):
         c = ws.cell(fila_enc, i, nombre)
@@ -325,7 +431,10 @@ def generar_excel(f, ruta):
     for r, fila in enumerate(filas, start=fila_enc + 1):
         for c, v in enumerate(fila, start=1):
             if v == "=SUM":
-                v = f"=SUM({get_column_letter(5)}{r}:{get_column_letter(c - 1)}{r})"
+                meses = f"E{r}:P{r}"
+                v = f'=IF(COUNT({meses})=0,"",SUM({meses}))'
+            elif v == "=COUNT_MONTHS":
+                v = f"=COUNT(E{r}:P{r})"
             celda = ws.cell(r, c, v if v != "" else None)
             celda.border = borde
             celda.alignment = Alignment(wrap_text=True, vertical="top")
@@ -354,6 +463,13 @@ def generar_excel(f, ruta):
         ce.column_dimensions[get_column_letter(i)].width = 34
     for r, rol in enumerate(CONTACTOS, start=2):
         ce.cell(r, 1, rol)
+    if f.get("referencia"):
+        ref = wb.create_sheet("Referencia")
+        ref["A1"] = f["referencia"]
+        ref["A2"] = "Marco normativo de la STPS"
+        ref["A2"].hyperlink = MARCO_STPS
+        ref["A2"].style = "Hyperlink"
+        ref.column_dimensions["A"].width = 68
     wb.save(ruta)
 
 
@@ -365,6 +481,10 @@ def vista_previa(f):
          '<div class="logo-box">Tu logotipo</div><div class="small">']
     h.append(" · ".join(f"<strong>{e(c)}:</strong> ____" for c in ENCABEZADO))
     h.append("</div></div>")
+    if f.get("referencia"):
+        h.append(f'<p class="small">Referencia de consulta: <a href="{MARCO_STPS}">{e(f["referencia"])}</a>.</p>')
+    if f.get("nota"):
+        h.append(f'<p class="small">{e(f["nota"])}</p>')
     if f["tipo"] == "word":
         for b in f["bloques"]:
             if b[0] == "texto":
@@ -389,7 +509,8 @@ def vista_previa(f):
         filas = list(f["filas"])
         if f.get("ejemplo"):
             filas[0] = f["ejemplo"]
-        cuerpo = "".join("<tr>" + "".join(f"<td>{e('Suma' if c == '=SUM' else c)}</td>" for c in r) + "</tr>" for r in filas[:8])
+        calculos = {"=SUM": "Suma", "=COUNT_MONTHS": "Conteo"}
+        cuerpo = "".join("<tr>" + "".join(f"<td>{e(calculos.get(c, c))}</td>" for c in r) + "</tr>" for r in filas[:8])
         h.append(f'<p class="small muted">Hoja «{e(f["hoja"])}» · se muestran las primeras filas</p>')
         h.append(f'<div class="table-wrap"><table><thead><tr>{cab}</tr></thead><tbody>{cuerpo}</tbody></table></div>')
         if f.get("validaciones"):

@@ -1,4 +1,4 @@
-"""Genera el sitio estático de Ética en práctica.
+"""Genera el sitio estático de EthicalPyme.
 
 Uso (desde la carpeta del proyecto):
     pip install python-docx openpyxl
@@ -19,7 +19,7 @@ import formatos as F  # noqa: E402
 SCRIPTS = Path(__file__).resolve().parent
 RAIZ = SCRIPTS.parent
 SALIDA = RAIZ / "sitio"
-NOMBRE = "Ética en práctica"
+NOMBRE = "EthicalPyme"
 
 # ---------------------------------------------------------------------------
 # Capítulos de la biblioteca
@@ -203,8 +203,9 @@ def pagina(ruta, titulo, cuerpo, descripcion, scripts=()):
 </main>
 <footer class="site-footer">
 <div class="wrap footer-grid">
-<div><h3>{NOMBRE}</h3><p>Recursos gratuitos de ética, responsabilidad social y seguridad industrial para pymes, talleres y fábricas.</p>
-<p class="small">La información es de referencia y no sustituye asesoría legal. Verifica siempre la versión vigente de cada norma en su fuente oficial. Este sitio no usa cookies ni recopila datos.</p></div>
+<div><h3>{NOMBRE}</h3><p>Proyecto sin fines de lucro con recursos gratuitos de ética, responsabilidad social y seguridad industrial para pymes.</p>
+<p class="small">Consulta las fuentes oficiales para verificar la versión vigente de cada norma.</p>
+<p><a href="{base}privacidad.html">Aviso de privacidad</a></p></div>
 <div><h3>Biblioteca</h3><ul>{capitulos}</ul></div>
 <div><h3>Herramientas</h3><ul><li><a href="{base}formatos.html">Formatos descargables</a></li><li><a href="{base}autoevaluacion.html">Autoevaluación</a></li><li><a href="{base}index.html#diagnostico-ia">Diagnóstico con IA</a></li><li><a href="{base}biblioteca/fuentes-de-informacion.html">Fuentes oficiales</a></li></ul></div>
 </div>
@@ -360,9 +361,8 @@ def pagina_capitulo(idx, c):
     texto = (RAIZ / c["archivo"]).read_text(encoding="utf-8")
     contenido, toc = convertir(texto, c["tabla"])
     indice = "".join(f'<li><a href="#{s}">{escape(t)}</a></li>' for s, t in toc)
-    por_id = {f["id"]: f for f in F.FORMATOS}
     recursos = ""
-    forms = [por_id[i] for i in c["formatos"]]
+    forms = [f for f in F.FORMATOS if f["capitulo"] == c["slug"] or f["id"] in c["formatos"]]
     if forms or c["quiz"]:
         recursos = '<section class="no-print" style="border:0"><h2 id="recursos">Recursos de este capítulo</h2><div class="grid">'
         recursos += "".join(tarjeta_formato(f, "../") for f in forms)
@@ -403,22 +403,34 @@ def pagina_capitulo(idx, c):
 
 
 def pagina_formatos():
-    word = [f for f in F.FORMATOS if f["tipo"] == "word"]
-    excel = [f for f in F.FORMATOS if f["tipo"] == "excel"]
+    categorias = [
+        ("alturas", "Trabajo en alturas", ("permiso-alturas",)),
+        ("electricos", "Mantenimiento eléctrico y aislamiento", ("permiso-electrico", "registro-aislamiento")),
+        ("confinados", "Espacios confinados", ("permiso-espacio-confinado",)),
+        ("caliente", "Corte y soldadura", ("permiso-soldadura",)),
+        ("quimicos", "Sustancias químicas", ("inventario-quimicos",)),
+        ("mejora", "Inspecciones, incidentes y mejora", ("inspeccion-seguridad", "investigacion-incidente", "acciones-mejora")),
+        ("indicadores", "Indicadores, auditorías y fuentes", ("indicadores-esg", "evidencias-clientes", "guia-fuentes-oficiales")),
+    ]
+    formatos = {f["id"]: f for f in F.FORMATOS}
+    enlaces = "".join(f'<li><a href="#{slug}">{escape(nombre)}</a></li>' for slug, nombre, _ in categorias)
+    grupos = "".join(
+        f'<section aria-labelledby="{slug}"><h2 id="{slug}">{escape(nombre)}</h2>'
+        f'<div class="grid">{"".join(tarjeta_formato(formatos[i]) for i in ids)}</div></section>'
+        for slug, nombre, ids in categorias
+    )
     cuerpo = f"""<div class="wrap">
 <section>
 <div class="section-head"><span class="eyebrow">Formatos</span><h1>Formatos listos para usar</h1>
 <p class="muted">Descárgalos gratis, revisa la vista previa y personalízalos con tu logotipo, centro de trabajo, responsables y contactos internos de emergencia.</p></div>
-<h2>Permisos y guías (Word)</h2>
-<div class="grid">{''.join(tarjeta_formato(f) for f in word)}</div>
-<h2 style="margin-top:2rem">Registros e indicadores (Excel)</h2>
-<div class="grid">{''.join(tarjeta_formato(f) for f in excel)}</div>
-<div class="callout" style="margin-top:2rem"><h3>Antes de usarlos</h3><p style="margin:0">Estos formatos son un punto de partida. Ajústalos a tus procesos, a tus riesgos reales y a la normativa que te aplique. Un formato solo sirve si se llena, se firma y se guarda.</p></div>
+<nav aria-label="Categorías de formatos"><ul>{enlaces}</ul></nav>
+<p class="muted">Consulta el <a href="{F.MARCO_STPS}">marco normativo de la STPS</a> y adapta cada plantilla al análisis de riesgos y al procedimiento de tu centro de trabajo.</p>
 </section>
+{grupos}
 </div>
 {dialogo_y_plantillas(F.FORMATOS)}"""
     escribir("formatos.html", pagina("formatos.html", "Formatos descargables", cuerpo,
-             "Permisos de trabajo en alturas y soldadura, inventario de químicos, inspecciones e indicadores ESG en Word y Excel."))
+             "Permisos de alturas, soldadura, mantenimiento eléctrico y espacios confinados, más registros de seguridad, indicadores y mejora en Word y Excel."))
 
 
 def pagina_autoevaluacion():
@@ -454,7 +466,7 @@ def pagina_foro():
     cuerpo = f"""<div class="wrap">
 <section>
 <div class="section-head"><span class="eyebrow">Foro · Próximamente</span><h1>Aprende de otras pymes</h1>
-<p class="muted">El foro abrirá cuando el equipo de moderación esté listo. La lectura será pública y para publicar bastará con verificar tu correo.</p></div>
+<p class="muted">El foro de EthicalPyme está en preparación. La lectura será pública y para publicar se pedirá verificar el correo.</p></div>
 <h2>Categorías previstas</h2>
 <div class="grid">{tarjetas}</div>
 </section>
@@ -472,6 +484,25 @@ def pagina_foro():
 </section>
 </div>"""
     escribir("foro.html", pagina("foro.html", "Foro", cuerpo, "Foro de pymes sobre ética, responsabilidad social y seguridad industrial."))
+
+
+def pagina_privacidad():
+    cuerpo = """<div class="wrap"><section>
+<h1>Aviso de privacidad</h1>
+<p>EthicalPyme es un proyecto informativo sin fines de lucro. Este aviso describe cómo funcionan los recursos del portal público y qué información se publicará antes de habilitar cuentas y reportes.</p>
+<h2>Formatos descargables</h2>
+<p>Puedes descargar las plantillas Word y Excel sin registrarte. La información que añadas a tu copia, como logotipos, contactos o registros de incidentes, queda en el archivo que editas. Tu empresa controla dónde se guarda y con quién se comparte.</p>
+<h2>Cuestionarios y diagnóstico con IA</h2>
+<p>Las autoevaluaciones y la generación del prompt se procesan en tu navegador. El portal no recibe esas respuestas. Si copias y pegas el texto en un servicio de IA, ese proveedor procesa lo que le envías conforme a su propio aviso. Usa datos generales de la operación y omite información personal o confidencial.</p>
+<h2>Navegación y alojamiento</h2>
+<p>El código del portal público no instala cookies de seguimiento. El proveedor de alojamiento puede procesar datos técnicos como la dirección IP, la fecha de la solicitud y la página solicitada para entregar y proteger el sitio.</p>
+<h2>Cuentas, foro y reportes</h2>
+<p>El foro se prepara en el servidor. Esta versión pública no tiene registro de cuentas ni recibe reportes privados. Antes de habilitar funciones que recaben datos personales, se publicará el aviso aplicable en el punto de recolección. Ahí se indicarán la identidad y el domicilio del responsable, los datos y fines del tratamiento, las transferencias que apliquen y el canal para ejercer los derechos de acceso, rectificación, cancelación y oposición.</p>
+<h2>Cambios al aviso</h2>
+<p>Las actualizaciones se publicarán en esta página, enlazada desde el pie del portal.</p>
+</section></div>"""
+    escribir("privacidad.html", pagina("privacidad.html", "Aviso de privacidad", cuerpo,
+             "Privacidad en formatos, cuestionarios, diagnóstico con IA, cuentas y reportes de EthicalPyme."))
 
 
 def pagina_404():
@@ -492,6 +523,7 @@ def main():
     pagina_formatos()
     pagina_autoevaluacion()
     pagina_foro()
+    pagina_privacidad()
     pagina_404()
     n = sum(1 for _ in SALIDA.rglob("*") if _.is_file())
     print(f"Sitio generado en {SALIDA} ({n} archivos)")

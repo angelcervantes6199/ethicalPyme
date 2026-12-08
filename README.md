@@ -1,6 +1,6 @@
-# ethicalPyme
+# EthicalPyme
 
-Portal "Ética en práctica": guía de ética, responsabilidad social y seguridad industrial para pymes, talleres y fábricas. Incluye una biblioteca por niveles, formatos descargables en Word y Excel, autoevaluaciones y un diagnóstico con IA.
+Portal sin fines de lucro de ética, responsabilidad social y seguridad industrial para pymes, talleres y fábricas. Incluye una biblioteca por niveles, formatos descargables en Word y Excel, autoevaluaciones y un diagnóstico con IA.
 
 ## Estructura
 
