@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ética en práctica | Portal para pymes</title>
+<style>
+:root{--ink:#182d28;--paper:#f7f6ef;--green:#133e34;--lime:#daf397;--line:#d8dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:inherit}button,select{font:inherit}button,.btn{cursor:pointer;border:1px solid var(--green);border-radius:8px;background:var(--green);color:white;padding:.65rem 1rem;text-decoration:none;display:inline-block}button.secondary,.secondary{background:transparent;color:var(--green)}button:hover,.btn:hover{filter:brightness(.88)}:focus-visible{outline:3px solid #669f19;outline-offset:3px}.wrap{width:min(1120px,92%);margin:auto}header{border-bottom:1px solid var(--line)}nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.6rem 0}nav a{text-decoration:none}nav a:hover{text-decoration:underline}.brand{font-weight:850;font-size:1.17rem}.links{display:flex;flex-wrap:wrap;gap:1rem}.hero{margin-top:24px;padding:clamp(24px,5vw,70px);border-radius:24px;background:var(--green);color:var(--paper);display:grid;grid-template-columns:1.35fr 1fr;gap:2rem;align-items:center}.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero .eyebrow{color:var(--lime)}h1,h2{font-family:Georgia,serif;line-height:1.08;margin:.3em 0}h1{font-size:clamp(2.75rem,6vw,5rem);letter-spacing:-.04em}h2{font-size:clamp(1.9rem,4vw,3rem)}.hero .btn{background:var(--lime);color:var(--ink);margin-top:.5rem}.console{background:#f3f5e8;color:var(--ink);border-radius:16px;padding:1.25rem}.console p{margin:.65rem 0}textarea{width:100%;min-height:123px;padding:.65rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}section{padding:2.7rem 0;border-bottom:1px solid var(--line);scroll-margin-top:1rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:1rem}.card,details{background:white;border:1px solid var(--line);border-radius:12px;padding:1rem}.card h3{margin:.25rem 0}.card p{margin:.4rem 0 1rem}details summary{cursor:pointer;font-weight:750}details p{margin-bottom:0}.muted{color:#445b51}.actions{display:flex;flex-wrap:wrap;gap:.6rem}dialog{border:1px solid var(--line);border-radius:16px;padding:1.5rem;width:min(700px,92%);color:var(--ink)}dialog::backdrop{background:#132921aa}dialog form{display:flex;justify-content:flex-end}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.55rem;border:1px solid var(--line)}.scroll{overflow:auto}footer{padding:1.5rem 0}@media(max-width:700px){.hero{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Menú principal"><a class="brand" href="#">Ética en práctica</a><div class="links"><a href="#biblioteca">Biblioteca</a><a href="#formatos">Formatos</a><a href="#formularios">Formularios</a><a href="#foro">Foro</a><a href="#cuenta">Mi cuenta</a></div></nav></header>
+<main class="wrap">
+<div class="hero">
+<div><p class="eyebrow">Recursos para pymes</p><h1>Ética y seguridad en el trabajo</h1><p>Guías, formatos y diagnósticos para talleres, fábricas y pequeñas empresas.</p><a class="btn" href="#biblioteca">Explorar la biblioteca</a></div>
+<aside class="console"><h3>Haz un diagnóstico con tu IA</h3><p>Copia el texto y pégalo en la IA que uses.</p><textarea id="prompt" readonly aria-label="Texto para el diagnóstico">Ayúdame a elaborar un plan inicial de ética, responsabilidad social y seguridad para mi pyme. Pregúntame por el país, giro, tamaño, maquinaria, trabajo en alturas y uso de químicos. Con mis respuestas, propón prioridades, responsables y un plan de seguimiento. Identifica los puntos que requieren consulta de fuentes oficiales.</textarea><button id="copy">Copiar prompt</button> <span id="copy-status" role="status"></span></aside>
+</div>
+<section id="biblioteca"><h2>Biblioteca</h2><div class="grid">
+<details><summary>Base legal</summary><p>Derechos laborales, seguridad, medio ambiente e integridad. Guía para localizar fuentes oficiales según país y actividad.</p></details>
+<details><summary>Gobernanza interna</summary><p>Código de conducta, responsables, canales de denuncia y controles internos.</p></details>
+<details><summary>Estándares operativos y EHS</summary><p>Sistemas de gestión y recursos para maquinaria, alturas, soldadura y químicos.</p></details>
+<details><summary>Cadena de suministro</summary><p>Evaluaciones de clientes, debida diligencia y preparación de evidencias.</p></details>
+<details><summary>Marcos ESG, alianzas y reporteo</summary><p>Indicadores de energía, residuos y seguridad, con responsable y fuente por dato.</p></details>
+<details><summary>Fuentes y ventaja competitiva ESG</summary><p>Directorio de consulta y guía sobre acceso a clientes, eficiencia y gestión de riesgos.</p></details>
+</div></section>
+<section id="formatos"><h2>Descargar formatos</h2><p class="muted">Revisa cómo se ve una plantilla antes de personalizarla en tu equipo.</p><div class="grid">
+<article class="card"><span class="eyebrow">Word</span><h3>Permiso de corte y soldadura</h3><p>Espacios para logotipo, área, responsables y contactos internos de emergencia.</p><button class="secondary" data-panel="word">Vista previa</button></article>
+<article class="card"><span class="eyebrow">Excel</span><h3>Inventario de químicos</h3><p>Identifica los productos, las áreas y las hojas de datos de seguridad del fabricante.</p><button class="secondary" data-panel="excel">Vista previa</button></article>
+</div></section>
+<section id="formularios"><h2>Formularios</h2><p class="muted">En el portal, los reportes admitirán envío anónimo o un correo opcional para seguimiento.</p><div class="grid">
+<article class="card"><h3>Accidente de trabajo</h3><p>Registra el tipo de incidente, el área y una descripción.</p><button class="secondary" data-panel="report">Ver ejemplo</button></article>
+<article class="card"><h3>Otros reportes</h3><p>Malas prácticas, casos de ética y posibles despidos injustificados.</p></article>
+<article class="card"><h3>Autoevaluaciones</h3><p>Gobernanza interna, seguridad industrial y preparación para evaluaciones de clientes.</p></article>
+</div></section>
+<section id="foro"><h2>Foro</h2><p class="muted">Lectura pública y correo verificado para publicar, con moderadores designados por el equipo.</p><div class="grid">
+<details><summary>Seguridad industrial</summary><p><strong>¿Cómo organizan las inspecciones de maquinaria?</strong></p><p>Ejemplo de tema con respuestas agrupadas en un mismo hilo.</p></details>
+<details><summary>Ética y responsabilidad social</summary><p><strong>¿Qué incluir en el primer código de conducta?</strong></p></details>
+<details><summary>Capacitación</summary><p><strong>¿Cómo documentan la inducción de personal nuevo?</strong></p></details>
+</div></section>
+<section id="cuenta"><h2>Mi cuenta</h2><p>Espacio previsto para informes privados de incidentes, análisis de causa raíz y seguimiento de acciones correctivas.</p></section>
+</main>
+<footer class="wrap muted">Prototipo local · Contenido ilustrativo · Sin registro ni envío de datos</footer>
+<dialog id="preview" aria-labelledby="preview-title"><form method="dialog"><button class="secondary">Cerrar</button></form><div id="preview-content"></div></dialog>
+<template id="word"><h2 id="preview-title">Permiso de corte y soldadura</h2><p class="muted">Vista previa de Word</p><table><tbody><tr><th scope="row">Logotipo y empresa</th><td>Espacio personalizable</td></tr><tr><th scope="row">Centro de trabajo y área</th><td>Por completar</td></tr><tr><th scope="row">Actividad y responsable</th><td>Por completar</td></tr><tr><th scope="row">Contactos de emergencia</th><td>Por completar</td></tr></tbody></table><p class="muted">Descarga del archivo prevista para la versión con plantillas.</p></template>
+<template id="excel"><h2 id="preview-title">Inventario de químicos</h2><p class="muted">Vista previa de Excel · Hoja Inventario</p><div class="scroll"><table><thead><tr><th scope="col">Producto</th><th scope="col">Área</th><th scope="col">Hoja de seguridad</th><th scope="col">Responsable</th></tr></thead><tbody><tr><td>Producto de ejemplo</td><td>Almacén</td><td>Enlace del fabricante</td><td>Por asignar</td></tr></tbody></table></div><p class="muted">Descarga del archivo prevista para la versión con plantillas.</p></template>
+<template id="report"><h2 id="preview-title">Reporte de accidente</h2><p class="muted">Vista ilustrativa del formulario.</p><p><label>Modalidad <select><option>Anónima</option><option>Con correo de seguimiento</option></select></label></p><p>Campos previstos: fecha, sector, tipo de incidente, área y descripción opcional.</p></template>
+<script>
+const preview = document.querySelector('#preview');
+const previewContent = document.querySelector('#preview-content');
+document.querySelectorAll('[data-panel]').forEach(button => {
+  button.addEventListener('click', () => {
+    previewContent.replaceChildren(document.getElementById(button.dataset.panel).content.cloneNode(true));
+    preview.showModal();
+  });
+});
+document.querySelector('#copy').addEventListener('click', async () => {
+  const prompt = document.querySelector('#prompt');
+  const status = document.querySelector('#copy-status');
+  try {
+    await navigator.clipboard.writeText(prompt.value);
+    status.textContent = 'Texto copiado';
+  } catch {
+    prompt.focus();
+    prompt.select();
+    status.textContent = 'Texto seleccionado. Pulsa Ctrl+C o ⌘+C.';
+  }
+});
+</script>
+</body>
+</html>
