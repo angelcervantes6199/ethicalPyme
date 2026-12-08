@@ -14,6 +14,16 @@ venv/
 Thumbs.db
 desktop.ini
 
+# Infraestructura y despliegue (privado, nunca al repositorio)
+infra/
+despliegue/
+deploy/
+*.pem
+*.key
+app.yml
+*[Dd]espliegue*.md
+*[Ii]nfraestructura*.md
+
 # Local secrets
 .env
 .env.*
