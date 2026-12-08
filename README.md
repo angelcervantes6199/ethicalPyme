@@ -5,6 +5,8 @@ Portal sin fines de lucro de ética, responsabilidad social y seguridad industri
 ## Estructura
 
 - `*.md`: contenido fuente de la biblioteca y documentos de planeación.
+- `Colaboradores.md`: lista de colaboradores que aparece en la página «Acerca del proyecto» (`acerca.html`).
+- `foro/`: configuración pública del foro Discourse.
 - `scripts/`: generador del sitio (`build.py`, `formatos.py`) y archivos estáticos.
 - `sitio/`: sitio estático generado, listo para publicar.
 
