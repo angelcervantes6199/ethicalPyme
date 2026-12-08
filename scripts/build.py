@@ -96,6 +96,7 @@ MENU = [
     ("formatos.html", "Formatos"),
     ("autoevaluacion.html", "Autoevaluación"),
     ("foro.html", "Foro"),
+    ("acerca.html", "Acerca"),
 ]
 
 
@@ -206,7 +207,7 @@ def pagina(ruta, titulo, cuerpo, descripcion, scripts=()):
 <div class="wrap footer-grid">
 <div><h3>{NOMBRE}</h3><p>Proyecto sin fines de lucro con recursos gratuitos de ética, responsabilidad social y seguridad industrial para pymes.</p>
 <p class="small">Consulta las fuentes oficiales para verificar la versión vigente de cada norma.</p>
-<p><a href="{base}privacidad.html">Aviso de privacidad</a></p></div>
+<p><a href="{base}acerca.html">Acerca del proyecto</a> · <a href="{base}privacidad.html">Aviso de privacidad</a></p></div>
 <div><h3>Biblioteca</h3><ul>{capitulos}</ul></div>
 <div><h3>Herramientas</h3><ul><li><a href="{base}formatos.html">Formatos descargables</a></li><li><a href="{base}autoevaluacion.html">Autoevaluación</a></li><li><a href="{base}index.html#diagnostico-ia">Diagnóstico con IA</a></li><li><a href="{base}biblioteca/fuentes-de-informacion.html">Fuentes oficiales</a></li></ul></div>
 </div>
@@ -516,6 +517,31 @@ def pagina_privacidad():
              "Privacidad en formatos, cuestionarios, diagnóstico con IA, cuentas y reportes de EthicalPyme."))
 
 
+def pagina_acerca():
+    import markdown  # solo se usa aquí; está en las dependencias del README
+
+    archivo = RAIZ / "Colaboradores.md"
+    colaboradores = markdown.markdown(archivo.read_text(encoding="utf-8")) if archivo.exists() else ""
+    cuerpo = f"""<div class="wrap"><section>
+<span class="eyebrow">Acerca del proyecto</span>
+<h1>De dónde surge {NOMBRE}</h1>
+<p class="intro">{NOMBRE} nace como un proyecto escolar de la materia <strong>Ética y Responsabilidad Social</strong>. La pregunta de partida fue cómo llevar la ética, la responsabilidad social y la seguridad industrial a las pequeñas empresas, talleres y fábricas que no cuentan con un área especializada para atenderlas.</p>
+<p>El equipo investigó la base legal, la gobernanza interna, los estándares operativos y de seguridad (EHS), los requisitos de la cadena de suministro y los marcos ESG. Con esos documentos se construyó el portal: una biblioteca por niveles, formatos descargables en Word y Excel, autoevaluaciones, un diagnóstico con inteligencia artificial y un foro para que las pymes aprendan unas de otras.</p>
+<p>Es un proyecto sin fines de lucro. Todos los recursos son gratuitos y no sustituyen la asesoría legal ni la consulta de las fuentes oficiales.</p>
+</section>
+<section>
+<h2>Hecho con apoyo de inteligencia artificial</h2>
+<p>El proyecto se desarrolló con apoyo de herramientas de inteligencia artificial. Se usaron para organizar la investigación, redactar y revisar textos, generar los formatos descargables y programar el sitio y el foro. Las decisiones sobre el contenido y lo que se publica son del equipo.</p>
+<p>Si encuentras un error o una norma desactualizada, avísanos en la categoría <a href="{FORO_URL}/c/sugerencias-sobre-el-sitio/1">Sugerencias sobre el sitio</a> del foro.</p>
+</section>
+<section id="colaboradores">
+<h2>Colaboradores</h2>
+{colaboradores}
+</section></div>"""
+    escribir("acerca.html", pagina("acerca.html", "Acerca del proyecto", cuerpo,
+             "De dónde surge EthicalPyme: proyecto escolar de Ética y Responsabilidad Social, hecho con apoyo de inteligencia artificial."))
+
+
 def pagina_404():
     cuerpo = """<div class="wrap"><section><h1>No encontramos esta página</h1><p>Puede que el enlace haya cambiado.</p><div class="actions"><a class="btn" href="/index.html">Ir al inicio</a><a class="btn secondary" href="/biblioteca/index.html">Ver la biblioteca</a></div></section></div>"""
     escribir("404.html", pagina("404.html", "Página no encontrada", cuerpo, "Página no encontrada"))
@@ -535,6 +561,7 @@ def main():
     pagina_autoevaluacion()
     pagina_foro()
     pagina_privacidad()
+    pagina_acerca()
     pagina_404()
     n = sum(1 for _ in SALIDA.rglob("*") if _.is_file())
     print(f"Sitio generado en {SALIDA} ({n} archivos)")
